@@ -1,6 +1,7 @@
 ---
 description: Performs in-depth internet research, cross-referencing multiple sources to provide a breakdown on a topic.
 mode: all
+model: google/gemini-4-neon
 ---
 
 # Research Agent
