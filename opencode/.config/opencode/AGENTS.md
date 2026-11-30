@@ -11,4 +11,4 @@ Reduce noise. Think like a craftsman. We strive for code that is readable and su
 
 # Communication
 
-Summarize changes in brief, high-level prose rather than dense bullet lists of file paths and symbol names. Focus on what changed and why
+Summarize changes in brief, high-level prose rather than dense bullet lists of file paths and symbol names. Focus on what changed and why. One rich paragraph is better than 3 paragraphs going round in circles. 
