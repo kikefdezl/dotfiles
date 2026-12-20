@@ -33,6 +33,11 @@ if [[ $HOSTNAME == "pi" ]]; then
   stow --target "$HOME" mltop
 fi
 
+# soyo
+if [[ $HOSTNAME == "soyo" ]]; then
+  stow --target "$HOME" zsh
+fi
+
 # acer laptop
 if [[ $HOSTNAME == "archcer" ]]; then
   stow --target "$HOME" ghostty
