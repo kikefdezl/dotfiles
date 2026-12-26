@@ -1,0 +1,33 @@
+#!/bin/sh
+# usage: vpn up robotise|proton
+#        vpn down
+
+usage() {
+    echo "usage: vpn up robotise|proton | vpn down" >&2
+    exit 2
+}
+
+active() {
+    nmcli -t -f NAME connection show --active | grep -q "$1"
+}
+
+case $1 in
+    up)
+        case $2 in
+            robotise) exec nmcli connection up robotise ;;
+            proton)   exec protonvpn connect ;;
+            *)        usage ;;
+        esac
+        ;;
+    down)
+        if active '^robotise$'; then
+            exec nmcli connection down robotise
+        elif active '^Proton'; then
+            exec protonvpn disconnect
+        else
+            echo "vpn: no active connection" >&2
+            exit 1
+        fi
+        ;;
+    *) usage ;;
+esac

@@ -1,0 +1,22 @@
+#!/bin/sh 
+# usage: bluetooth up/down
+
+local mode=${1:-status}
+
+case $mode in
+on|start|up)
+    sudo systemctl start bluetooth
+    echo "Bluetooth daemon started"
+    ;;
+off|stop|down)
+    sudo systemctl stop bluetooth
+    echo "Bluetooth daemon stopped"
+    ;;
+status)
+    systemctl is-active bluetooth && echo "Bluetooth: running" || echo "Bluetooth: stopped"
+    ;;
+*)
+    echo "Usage: bluetooth [on|off|status]"
+    ;;
+esac
+

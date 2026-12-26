@@ -18,15 +18,6 @@ if [[ $HOSTNAME == "arch-desktop" ]]; then
   stow --target "$HOME" zsh
 fi
 
-# thinkpad
-if [[ $HOSTNAME == "kike-ThinkPad" ]]; then
-  stow --target "$HOME" zsh
-  stow --target "$HOME" tmux
-  stow --target "$HOME" mltop
-  stow --target "$HOME" ghostty
-  stow --target "$HOME" k9s
-fi
-
 # pi
 if [[ $HOSTNAME == "pi" ]]; then
   stow --target "$HOME" zsh
@@ -61,6 +52,7 @@ if [[ $HOSTNAME == "kike-thinkpad-t14s" ]]; then
   stow --target "$HOME" tmux
   stow --target "$HOME" waybar
   stow --target "$HOME" mltop
+  stow --target "$HOME" scripts
   stow --target "$HOME" yazi
   stow --target "$HOME" zsh
 fi

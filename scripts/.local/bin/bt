@@ -1,0 +1,15 @@
+#!/bin/sh
+# usage: bt connect|disconnect NAME
+
+case $2 in
+    momentum) mac=80:C3:BA:3F:83:9F ;;
+    shokz)    mac=B8:84:11:2E:53:DD ;;
+    *)        echo "bt: unknown device: $2" >&2; exit 2 ;;
+esac
+
+case $1 in
+    connect|disconnect) ;;
+    *) echo "usage: bt connect|disconnect NAME" >&2; exit 2 ;;
+esac
+
+out=$(bluetoothctl "$1" "$mac") || { printf '%s\n' "$out" >&2; exit 1; }
